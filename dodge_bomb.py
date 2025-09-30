@@ -28,10 +28,11 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
         tate = False
     return yoko, tate
 
-def gameover(screen: pg.Surface) -> None:
+
+def gameover(screen: pg.Surface) -> None:  #ゲームオーバー画面についての関数定義
     go_img = pg.Surface((1100, 650))
     pg.draw.rect(go_img, (0, 0, 0), pg.Rect(0, 0, 1100, 650))
-    go_img.set_alpha(80)
+    go_img.set_alpha(80)  #透明度設定
     screen.blit(go_img, [0, 0])
     fonto = pg.font.Font(None, 80)
     txt = fonto.render ("Game Over", True, (255, 255, 255))
@@ -40,8 +41,8 @@ def gameover(screen: pg.Surface) -> None:
     screen.blit(kk_img, [380, 280])
     screen.blit(kk_img, [780, 280])
     pg.display.update()
-    time.sleep(5)
-    return None
+    time.sleep(5) #画面待機時間
+    return
 
 
 def main():
